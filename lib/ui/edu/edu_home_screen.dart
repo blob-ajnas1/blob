@@ -56,7 +56,22 @@ class EduHomeScreen extends StatelessWidget {
             const SizedBox(height: 22),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SectionHeader(session.t('edu_today_tasks')),
+              child: Row(
+                children: [
+                  Container(
+                    width: 4,
+                    height: 18,
+                    margin: const EdgeInsetsDirectional.only(end: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  Expanded(
+                    child: SectionHeader(session.t('edu_today_tasks')),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 4),
             for (final type in DailyTaskType.values)
@@ -241,65 +256,71 @@ class _StudentHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: [AppColors.primary, AppColors.primaryDark],
-              ),
-              borderRadius: BorderRadius.circular(22),
-            ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
             child: Stack(
               children: [
-                const PositionedDirectional(
-                  top: -6,
-                  end: -4,
-                  child: StudentHeroArt(size: 102),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 96),
-                      child: Text(
-                        session.t('edu_hero_title'),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          height: 1.2,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.textOnPrimary,
+                const Positioned.fill(child: StudentHeroBgArt()),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 96),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              session.t('edu_hero_title'),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 17,
+                                height: 1.2,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.textOnPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              width: 68,
+                              height: 3.5,
+                              decoration: BoxDecoration(
+                                color: AppColors.accent,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 18),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: _CountBlock(
-                            value: activeToday,
-                            label: session.t('edu_active_learners'),
+                      const SizedBox(height: 16),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: _CountBlock(
+                              icon: Icons.groups_rounded,
+                              value: activeToday,
+                              label: session.t('edu_active_learners'),
+                            ),
                           ),
-                        ),
-                        Container(
-                          width: 1,
-                          height: 40,
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.2),
-                        ),
-                        Expanded(
-                          child: _CountBlock(
-                            value: totalLearners,
-                            label: session.t('edu_total_learners'),
+                          Container(
+                            width: 1,
+                            height: 40,
+                            color: AppColors.textOnPrimary.withValues(alpha: 0.2),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Expanded(
+                            child: _CountBlock(
+                              icon: Icons.people_outline_rounded,
+                              value: totalLearners,
+                              label: session.t('edu_total_learners'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -311,8 +332,13 @@ class _StudentHeader extends StatelessWidget {
 }
 
 class _CountBlock extends StatelessWidget {
-  const _CountBlock({required this.value, required this.label});
+  const _CountBlock({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
+  final IconData icon;
   final int value;
   final String label;
 
@@ -320,25 +346,44 @@ class _CountBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            '$value',
-            style: const TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
-              color: AppColors.textOnPrimary,
-              height: 1.05,
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.textOnPrimary.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
             ),
+            child: Icon(icon, size: 19, color: AppColors.textOnPrimary),
           ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textOnPrimary.withValues(alpha: 0.78),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '$value',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.textOnPrimary,
+                    height: 1.05,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textOnPrimary.withValues(alpha: 0.8),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -376,12 +421,20 @@ class _TodayCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                all ? Icons.verified_rounded : Icons.flag_circle_rounded,
-                size: 20,
-                color: all ? AppColors.success : AppColors.primary,
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: all ? AppColors.success : AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  all ? Icons.verified_rounded : Icons.emoji_events_rounded,
+                  size: 19,
+                  color: AppColors.textOnPrimary,
+                ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   session
@@ -425,13 +478,24 @@ class _TodayCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text(
-            session.t(all ? 'edu_all_tasks_done' : 'edu_finish_tasks'),
-            style: const TextStyle(
-              fontSize: 12.5,
-              color: AppColors.textSecondary,
-              height: 1.4,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  session.t(all ? 'edu_all_tasks_done' : 'edu_finish_tasks'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textSecondary,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
+            ],
           ),
         ],
       ),
@@ -513,15 +577,32 @@ class _TaskCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      '$done/${type.target} ${session.t('edu_unit_${type.name}')}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textSecondary,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          type == DailyTaskType.video
+                              ? Icons.schedule_rounded
+                              : type == DailyTaskType.games
+                              ? Icons.sports_esports_rounded
+                              : Icons.quiz_rounded,
+                          size: 13,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            '$done/${type.target} ${session.t('edu_unit_${type.name}')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 5),
                     ClipRRect(
@@ -551,13 +632,24 @@ class _TaskCard extends StatelessWidget {
                       color: AppColors.accentSoft,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: Text(
-                      '+${type.points}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.warning,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.star_rounded,
+                          size: 13,
+                          color: AppColors.warning,
+                        ),
+                        const SizedBox(width: 2),
+                        Text(
+                          '${type.points}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.warning,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 4),

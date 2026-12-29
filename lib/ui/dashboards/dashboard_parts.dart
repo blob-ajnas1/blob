@@ -317,7 +317,7 @@ class _BuyerHeader extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '${session.t('greeting')},\n$firstName',
+                        '${session.t('greeting')}, $firstName',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

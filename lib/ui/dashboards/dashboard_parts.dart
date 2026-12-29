@@ -38,9 +38,7 @@ class HomeTopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          user.role == UserRole.buyer
-              ? const AgriMarketBadge(size: 36)
-              : const BlobMark(size: 34),
+          const BlobMark(size: 32),
           const SizedBox(width: 10),
           Expanded(
             child: user.role == UserRole.buyer
@@ -301,96 +299,97 @@ class _BuyerHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(20),
       child: Stack(
         children: [
-          const Positioned.fill(child: BuyerHeroArt()),
+          const Positioned.fill(child: BuyerHeroSurface()),
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 14, 16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  flex: 5,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${session.t('greeting')}, $firstName',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.primaryDark,
-                          fontSize: 21,
-                          height: 1.12,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        'Grow · Trade · Prosper',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.primaryDark.withValues(alpha: 0.8),
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 132),
-                        child: ActiveRoleButton(user: user),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  flex: 5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primaryDark.withValues(alpha: 0.08),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: IntrinsicHeight(
-                      child: Row(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: _HeroMoneyStat(
-                              label: session.t('buyer_paid'),
-                              amountPaise: paidPaise,
-                              circleBg: const Color(0xFFE1F3E0),
-                              iconColor: const Color(0xFF1B5E20),
+                          Text(
+                            '${session.t('greeting')}, $firstName',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppColors.textOnPrimary,
+                              fontSize: 24,
+                              height: 1.12,
+                              letterSpacing: -0.4,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
-                          Container(
-                            width: 1,
-                            margin: const EdgeInsets.symmetric(vertical: 6),
-                            color: AppColors.border,
-                          ),
-                          Expanded(
-                            child: _HeroMoneyStat(
-                              label: session.t('buyer_to_pay'),
-                              amountPaise: toPayPaise,
-                              circleBg: const Color(0xFFFFEBD6),
-                              iconColor: const Color(0xFFD97706),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Grow · Trade · Prosper',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.textOnPrimary.withValues(
+                                alpha: 0.72,
+                              ),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.1,
                             ),
                           ),
                         ],
                       ),
+                    ),
+                    const SizedBox(width: 10),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 118),
+                      child: ActiveRoleButton(user: user, compactOnDark: true),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.textOnPrimary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppColors.textOnPrimary.withValues(alpha: 0.12),
+                    ),
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _HeroMoneyStat(
+                            label: session.t('buyer_paid'),
+                            amountPaise: paidPaise,
+                            amountColor: AppColors.textOnPrimary,
+                            dotColor: AppColors.brandGreenOnDark,
+                          ),
+                        ),
+                        Container(
+                          width: 1,
+                          margin: const EdgeInsets.symmetric(vertical: 2),
+                          color: AppColors.textOnPrimary.withValues(alpha: 0.16),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: _HeroMoneyStat(
+                            label: session.t('buyer_to_pay'),
+                            amountPaise: toPayPaise,
+                            amountColor: const Color(0xFFFCD34D),
+                            dotColor: AppColors.brandGold,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -407,56 +406,58 @@ class _HeroMoneyStat extends StatelessWidget {
   const _HeroMoneyStat({
     required this.label,
     required this.amountPaise,
-    required this.circleBg,
-    required this.iconColor,
+    required this.amountColor,
+    required this.dotColor,
   });
 
   final String label;
   final int amountPaise;
-  final Color circleBg;
-  final Color iconColor;
+  final Color amountColor;
+  final Color dotColor;
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(color: circleBg, shape: BoxShape.circle),
-          alignment: Alignment.center,
-          child: Text(
-            '₹',
-            style: TextStyle(
-              color: iconColor,
-              fontSize: 15,
-              fontWeight: FontWeight.w900,
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
             ),
-          ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppColors.textOnPrimary.withValues(alpha: 0.72),
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 5),
         FittedBox(
           fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
           child: Text(
             Money.format(amountPaise),
             maxLines: 1,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w900,
+            style: TextStyle(
+              color: amountColor,
+              fontSize: 21,
+              letterSpacing: -0.4,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],

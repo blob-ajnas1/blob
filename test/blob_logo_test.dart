@@ -195,13 +195,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('marketplace shell shows the agri badge and BLOB text', (
+  testWidgets('marketplace shell shows the BLOB mark and text', (
     tester,
   ) async {
     final session = await _session(tester, student: false);
     await _pumpTrack(tester, session);
     expect(find.byType(AppShell), findsOneWidget);
-    expect(find.byType(AgriMarketBadge), findsOneWidget);
+    expect(find.byType(BlobLogoMark), findsOneWidget);
     expect(find.text('BLOB'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -214,7 +214,7 @@ void main() {
     expect(find.byType(AppShell), findsNothing);
     expect(find.byType(MarketScreen), findsNothing);
     expect(find.byType(BlobLogoMark), findsNothing);
-    expect(find.byType(StudentCapBadge), findsOneWidget);
+    expect(find.byType(StudentMonogramAvatar), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

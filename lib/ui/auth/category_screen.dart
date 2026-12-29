@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/learning.dart';
 import '../../state/session_controller.dart';
+import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/mockup_art.dart';
 import 'role_selection_screen.dart';
@@ -50,21 +51,22 @@ class _CategoryScreenState extends State<CategoryScreen> {
     const palette = AgriPalette();
 
     return Scaffold(
-      backgroundColor: AppColors.agriCream,
+      backgroundColor: palette.background,
       appBar: AppBar(
-        backgroundColor: AppColors.agriCream,
+        backgroundColor: palette.background,
         automaticallyImplyLeading: false,
-        leadingWidth: 68,
+        leadingWidth: 64,
         leading: Navigator.of(context).canPop()
             ? Padding(
                 padding: const EdgeInsetsDirectional.only(start: 16),
-                child: IconButton.filled(
+                child: IconButton(
                   onPressed: () => Navigator.of(context).maybePop(),
                   style: IconButton.styleFrom(
-                    backgroundColor: palette.primarySoft,
+                    backgroundColor: AppColors.surface,
                     foregroundColor: palette.primary,
+                    side: BorderSide(color: palette.border),
                   ),
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back_rounded, size: 20),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 ),
               )
@@ -73,12 +75,23 @@ class _CategoryScreenState extends State<CategoryScreen> {
           session.t('about_you'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: palette.primaryDark,
-            fontWeight: FontWeight.w900,
+          style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 17,
+            letterSpacing: -0.2,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        actions: const [AgriHillsHeaderArt(width: 146, height: 56)],
+        actions: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 20),
+            child: OnboardingStepDots(
+              currentStep: 2,
+              totalSteps: 3,
+              color: palette.primary,
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -86,27 +99,33 @@ class _CategoryScreenState extends State<CategoryScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 18),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 24),
                 children: [
+                  const Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: BlobMark(size: 40),
+                  ),
+                  const SizedBox(height: 20),
                   Text(
                     session.t('about_question'),
                     style: TextStyle(
-                      fontSize: 23,
-                      height: 1.15,
-                      fontWeight: FontWeight.w900,
+                      fontSize: 28,
+                      height: 1.12,
+                      letterSpacing: -0.6,
+                      fontWeight: FontWeight.w800,
                       color: palette.primaryDark,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   Text(
                     session.t('about_description'),
                     style: const TextStyle(
-                      fontSize: 14,
-                      height: 1.4,
+                      fontSize: 14.5,
+                      height: 1.45,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 28),
                   for (final category in UserCategory.values) ...[
                     _CategoryCard(
                       category: category,
@@ -133,41 +152,39 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ],
               ),
             ),
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                const AgriHillsFooterArt(height: 108),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 18),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: _continue,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: palette.primary,
-                        foregroundColor: AppColors.textOnPrimary,
-                        minimumSize: const Size.fromHeight(54),
-                        shape: const StadiumBorder(),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              session.t('continue_label'),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          const Icon(Icons.arrow_forward_rounded, size: 20),
-                        ],
-                      ),
-                    ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 18),
+              decoration: BoxDecoration(
+                color: palette.background,
+                border: Border(top: BorderSide(color: palette.border)),
+              ),
+              child: ElevatedButton(
+                onPressed: _continue,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: palette.primary,
+                  foregroundColor: AppColors.textOnPrimary,
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-              ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        session.t('continue_label'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward_rounded, size: 19),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -202,43 +219,37 @@ class _CategoryCard extends StatelessWidget {
       label: label,
       child: Material(
         color: selected ? palette.primarySoft : AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
-          child: Container(
+          borderRadius: BorderRadius.circular(16),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
             padding: const EdgeInsetsDirectional.fromSTEB(16, 18, 16, 18),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: selected ? palette.primary : palette.border,
-                width: selected ? 2 : 1,
+                width: selected ? 1.8 : 1,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: palette.primaryDark.withValues(alpha: 0.06),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 50,
-                  height: 50,
+                  width: 46,
+                  height: 46,
                   decoration: BoxDecoration(
                     color: selected ? palette.primary : palette.primarySoft,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     category.icon,
-                    size: 27,
+                    size: 24,
                     color: selected ? AppColors.textOnPrimary : palette.primary,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,39 +257,40 @@ class _CategoryCard extends StatelessWidget {
                       Text(
                         label,
                         style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
+                          fontSize: 16.5,
+                          letterSpacing: -0.2,
+                          fontWeight: FontWeight.w800,
                           color: palette.primaryDark,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 3),
                       Text(
                         subtitle,
                         style: const TextStyle(
                           fontSize: 13,
-                          height: 1.3,
+                          height: 1.35,
                           color: AppColors.textSecondary,
                         ),
                       ),
-                      Divider(height: 20, color: palette.border),
+                      Divider(height: 22, color: palette.border),
                       Text(
                         description,
                         style: const TextStyle(
                           fontSize: 12.5,
-                          height: 1.35,
+                          height: 1.4,
                           color: AppColors.textSecondary,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 10),
                 Icon(
                   selected
                       ? Icons.radio_button_checked
                       : Icons.radio_button_unchecked,
                   color: selected ? palette.primary : palette.border,
-                  size: 24,
+                  size: 22,
                 ),
               ],
             ),

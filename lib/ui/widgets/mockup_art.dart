@@ -1,142 +1,165 @@
 import 'package:flutter/material.dart';
 
-/// Generated mockup artwork bundled under `assets/images/`.
-/// Every widget keeps the same public API used across the restyled screens.
+import '../../core/theme/app_colors.dart';
 
-/// Top-right watercolor farm hills and red-roofed farmhouse used on onboarding screens.
-class AgriHillsHeaderArt extends StatelessWidget {
-  const AgriHillsHeaderArt({
+/// Minimal geometric UI accents replacing photographic/watercolor banners.
+/// Keeps a crisp, calm, editorial aesthetic with zero raster bloat.
+
+/// Subtle segmented onboarding progress indicator (e.g. step 2 of 3).
+class OnboardingStepDots extends StatelessWidget {
+  const OnboardingStepDots({
     super.key,
-    this.width = 160,
-    this.height = 56,
+    required this.currentStep,
+    this.totalSteps = 3,
+    this.color,
   });
 
-  final double width;
-  final double height;
+  final int currentStep;
+  final int totalSteps;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final activeColor = color ?? AppColors.primary;
     return ExcludeSemantics(
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: Image.asset(
-          'assets/images/agri_hills_top.jpg',
-          fit: BoxFit.cover,
-          alignment: Alignment.centerRight,
-          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-        ),
-      ),
-    );
-  }
-}
-
-/// Wide rolling farm landscape behind the onboarding Continue button.
-class AgriHillsFooterArt extends StatelessWidget {
-  const AgriHillsFooterArt({super.key, this.height = 112});
-
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox(
-        width: double.infinity,
-        height: height,
-        child: Image.asset(
-          'assets/images/agri_hills_bottom.jpg',
-          fit: BoxFit.cover,
-          alignment: Alignment.bottomCenter,
-          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-        ),
-      ),
-    );
-  }
-}
-
-/// Circular sunrise-over-green-fields badge used in Agri Market headers.
-class AgriMarketBadge extends StatelessWidget {
-  const AgriMarketBadge({super.key, this.size = 42});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: ClipOval(
-          child: Transform.scale(
-            scale: 1.56,
-            child: Image.asset(
-              'assets/images/agri_badge.jpg',
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 1; i <= totalSteps; i++) ...[
+            if (i > 1) const SizedBox(width: 6),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              width: i == currentStep ? 22 : 7,
+              height: 7,
+              decoration: BoxDecoration(
+                color: i <= currentStep
+                    ? activeColor
+                    : activeColor.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(999),
+              ),
             ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Editorial dark-forest hero surface with subtle architectural arc accent.
+class BuyerHeroSurface extends StatelessWidget {
+  const BuyerHeroSurface({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.primary,
+              AppColors.primaryDark,
+            ],
           ),
         ),
+        child: CustomPaint(painter: _HeroArcPainter(accent: AppColors.brandGreenOnDark)),
       ),
     );
   }
 }
 
-/// Circular graduation-cap-on-book badge used in the Student header.
-class StudentCapBadge extends StatelessWidget {
-  const StudentCapBadge({super.key, this.size = 44});
-
-  final double size;
+/// Editorial deep-navy hero surface with subtle cobalt arc accent.
+class StudentHeroSurface extends StatelessWidget {
+  const StudentHeroSurface({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: ClipOval(
-          child: Transform.scale(
-            scale: 1.32,
-            child: Image.asset(
-              'assets/images/student_badge.jpg',
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-            ),
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF143666),
+              Color(0xFF0A1E3B),
+            ],
           ),
         ),
+        child: const CustomPaint(painter: _HeroArcPainter(accent: Color(0xFF4DA3FF))),
       ),
     );
   }
 }
 
-/// Sunlit farmland background image for the Buyer home hero card.
-class BuyerHeroArt extends StatelessWidget {
-  const BuyerHeroArt({super.key});
+class _HeroArcPainter extends CustomPainter {
+  const _HeroArcPainter({required this.accent});
+
+  final Color accent;
 
   @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Image.asset(
-        'assets/images/buyer_hero_bg.jpg',
-        fit: BoxFit.cover,
-        alignment: Alignment.centerRight,
-        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final ring = Paint()
+      ..color = accent.withValues(alpha: 0.12)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 36;
+    canvas.drawCircle(Offset(w * 0.96, h * 0.08), h * 0.72, ring);
+
+    final glow = Paint()
+      ..color = accent.withValues(alpha: 0.08);
+    canvas.drawCircle(Offset(w * 0.88, h * 1.15), h * 0.65, glow);
   }
+
+  @override
+  bool shouldRepaint(covariant _HeroArcPainter oldDelegate) =>
+      oldDelegate.accent != accent;
 }
 
-/// Blue gradient + 3D graduation cap on books background for the Student hero banner.
-class StudentHeroBgArt extends StatelessWidget {
-  const StudentHeroBgArt({super.key});
+/// Clean circular initial monogram used in the Student header (no clip-art).
+class StudentMonogramAvatar extends StatelessWidget {
+  const StudentMonogramAvatar({
+    super.key,
+    required this.name,
+    this.size = 44,
+  });
+
+  final String name;
+  final double size;
+
+  String get _initial {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return 'S';
+    return trimmed.characters.first.toUpperCase();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Image.asset(
-        'assets/images/student_hero_bg.jpg',
-        fit: BoxFit.cover,
-        alignment: Alignment.centerRight,
-        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.primary,
+          border: Border.all(
+            color: AppColors.primaryLight.withValues(alpha: 0.35),
+            width: 2,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          _initial,
+          style: TextStyle(
+            color: AppColors.textOnPrimary,
+            fontSize: size * 0.42,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
       ),
     );
   }

@@ -53,14 +53,14 @@ class AppColors {
   static const Color brandGreenOnDark = Color(0xFF43C463);
   static const Color brandBlueOnDark = Color(0xFF4DA3FF);
 
-  /// Warm canvas used by the marketplace onboarding and buyer home.
-  static const Color agriCream = Color(0xFFFBF8ED);
+  /// Warm architectural stone canvas used by onboarding and marketplace.
+  static const Color agriCream = Color(0xFFF8F7F4);
 
   static const Color surface = Color(0xFFFFFFFF);
   static const Color card = Color(0xFFFFFFFF);
 
-  static const Color textPrimary = Color(0xFF11170F);
-  static const Color textSecondary = Color(0xFF5C6B5E);
+  static const Color textPrimary = Color(0xFF141815);
+  static const Color textSecondary = Color(0xFF5D655F);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // Re-pointed per track by applyPalette, so completion chrome in the shared
@@ -107,46 +107,43 @@ abstract class AppPalette {
   Color get success;
 }
 
-/// Agri marketplace — dark green, chosen for legibility in direct sunlight.
+/// Agri marketplace — architectural forest green tuned for outdoor sunlight.
 class AgriPalette extends AppPalette {
   const AgriPalette();
 
   @override
-  Color get primary => const Color(0xFF1B5E20);
+  Color get primary => const Color(0xFF12372A);
   @override
-  Color get primaryDark => const Color(0xFF0E3D13);
+  Color get primaryDark => const Color(0xFF0B241B);
   @override
-  Color get primaryLight => const Color(0xFF2E7D32);
+  Color get primaryLight => const Color(0xFF1B8A3A);
   @override
-  Color get primarySoft => const Color(0xFFE6F0E7);
+  Color get primarySoft => const Color(0xFFEEF4F0);
   @override
-  Color get background => const Color(0xFFF6F8F6);
+  Color get background => const Color(0xFFF8F7F4);
   @override
-  Color get border => const Color(0xFFD9E2DA);
+  Color get border => const Color(0xFFE6E4DD);
   @override
-  Color get success => const Color(0xFF2E7D32);
+  Color get success => const Color(0xFF1B8A3A);
 }
 
-/// Education track — blue. Contrast ratios are held at the same level as the
-/// green palette so nothing becomes harder to read after switching: primary
-/// on white is 8.6:1 here versus 8.9:1 for green, both well past WCAG AA.
+/// Education track — deep ink navy and cobalt. Calm, focused, high-contrast.
 class EduPalette extends AppPalette {
   const EduPalette();
 
   @override
-  Color get primary => const Color(0xFF12468F);
+  Color get primary => const Color(0xFF0F294D);
   @override
-  Color get primaryDark => const Color(0xFF0A2C5C);
+  Color get primaryDark => const Color(0xFF081A33);
   @override
-  Color get primaryLight => const Color(0xFF1E6BC8);
+  Color get primaryLight => const Color(0xFF1F6FD0);
   @override
-  Color get primarySoft => const Color(0xFFE4EDFA);
+  Color get primarySoft => const Color(0xFFEDF3FC);
   @override
-  Color get background => const Color(0xFFF5F7FB);
+  Color get background => const Color(0xFFF6F8FC);
   @override
-  Color get border => const Color(0xFFD5DEEC);
-  // A blue-green teal: still reads as "done" without dragging agri green into
-  // the education app.
+  Color get border => const Color(0xFFE2E8F0);
+  // Crisp teal reads clearly as complete without borrowing agri green.
   @override
-  Color get success => const Color(0xFF0F7B6C);
+  Color get success => const Color(0xFF0F766E);
 }

@@ -24,15 +24,16 @@ class AppTheme {
         onSurface: AppColors.textPrimary,
         error: AppColors.danger,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.surface,
+      appBarTheme: AppBarTheme(
+        backgroundColor: p.background,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
+        titleTextStyle: const TextStyle(
           color: AppColors.textPrimary,
-          fontSize: 20,
+          fontSize: 18,
+          letterSpacing: -0.3,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -53,9 +54,16 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: p.primary,
           foregroundColor: AppColors.textOnPrimary,
-          minimumSize: const Size.fromHeight(54),
+          disabledBackgroundColor: p.border,
+          disabledForegroundColor: AppColors.textSecondary,
+          minimumSize: const Size.fromHeight(52),
           elevation: 0,
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          shadowColor: Colors.transparent,
+          textStyle: const TextStyle(
+            fontSize: 15.5,
+            letterSpacing: -0.1,
+            fontWeight: FontWeight.w700,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),

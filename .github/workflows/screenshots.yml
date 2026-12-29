@@ -1,0 +1,36 @@
+name: Capture UI screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ui-redesign-craft
+    paths:
+      - 'lib/**'
+      - 'tool/screenshots_test.dart'
+      - '.github/workflows/screenshots.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.35.4'
+          cache: true
+      - run: flutter pub get
+      - name: Render golden screenshots
+        run: flutter test --update-goldens tool/screenshots_test.dart
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots-redesign
+          path: tool/screenshots/*.png
+          retention-days: 7
+          if-no-files-found: error

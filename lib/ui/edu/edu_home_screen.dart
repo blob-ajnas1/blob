@@ -190,7 +190,7 @@ class _StudentHeader extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const StudentCapBadge(size: 44),
+              StudentMonogramAvatar(name: firstName, size: 42),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -257,67 +257,83 @@ class _StudentHeader extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           ClipRRect(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(20),
             child: Stack(
               children: [
-                const Positioned.fill(child: StudentHeroBgArt()),
+                const Positioned.fill(child: StudentHeroSurface()),
                 Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 96),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            session.t('edu_hero_title'),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 21,
+                              height: 1.15,
+                              letterSpacing: -0.4,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textOnPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: 44,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: AppColors.brandGold,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.textOnPrimary.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: AppColors.textOnPrimary.withValues(
+                              alpha: 0.12,
+                            ),
+                          ),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(
-                              session.t('edu_hero_title'),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                height: 1.2,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.textOnPrimary,
+                            Expanded(
+                              child: _CountBlock(
+                                icon: Icons.groups_rounded,
+                                value: activeToday,
+                                label: session.t('edu_active_learners'),
                               ),
                             ),
-                            const SizedBox(height: 4),
                             Container(
-                              width: 68,
-                              height: 3.5,
-                              decoration: BoxDecoration(
-                                color: AppColors.accent,
-                                borderRadius: BorderRadius.circular(2),
+                              width: 1,
+                              height: 34,
+                              color: AppColors.textOnPrimary.withValues(
+                                alpha: 0.16,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _CountBlock(
+                                icon: Icons.people_outline_rounded,
+                                value: totalLearners,
+                                label: session.t('edu_total_learners'),
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: _CountBlock(
-                              icon: Icons.groups_rounded,
-                              value: activeToday,
-                              label: session.t('edu_active_learners'),
-                            ),
-                          ),
-                          Container(
-                            width: 1,
-                            height: 40,
-                            color: AppColors.textOnPrimary.withValues(alpha: 0.2),
-                          ),
-                          Expanded(
-                            child: _CountBlock(
-                              icon: Icons.people_outline_rounded,
-                              value: totalLearners,
-                              label: session.t('edu_total_learners'),
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),
@@ -466,16 +482,23 @@ class _TodayCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: progress.overallFraction,
-              minHeight: 8,
-              backgroundColor: AppColors.primarySoft,
-              valueColor: AlwaysStoppedAnimation(
-                all ? AppColors.success : AppColors.primary,
-              ),
-            ),
+          Row(
+            children: [
+              for (var i = 0; i < DailyTaskType.values.length; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: Container(
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i < done
+                          ? (all ? AppColors.success : AppColors.primaryLight)
+                          : AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 10),
           Row(

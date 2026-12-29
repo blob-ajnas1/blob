@@ -9,6 +9,7 @@ import '../../data/models/role_subtype.dart';
 import '../../state/learning_controller.dart';
 import '../../state/session_controller.dart';
 import '../shell/track_router.dart';
+import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/location_picker.dart';
 import '../widgets/mockup_art.dart';
@@ -126,10 +127,10 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 0, 4),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 10),
               child: Row(
                 children: [
-                  const AgriMarketBadge(size: 42),
+                  const BlobMark(size: 32),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -139,25 +140,32 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                           session.t('brand_name'),
                           style: TextStyle(
                             color: palette.primaryDark,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
+                            fontSize: 16.5,
+                            letterSpacing: -0.2,
+                            fontWeight: FontWeight.w800,
+                            height: 1.1,
                           ),
                         ),
                         Text(
                           session.t('brand_agri_market'),
                           style: TextStyle(
-                            color: palette.primary,
-                            fontSize: 12,
+                            color: palette.primaryLight,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const AgriHillsHeaderArt(width: 122, height: 50),
+                  OnboardingStepDots(
+                    currentStep: 3,
+                    totalSteps: 3,
+                    color: palette.primary,
+                  ),
                 ],
               ),
             ),
+            Divider(height: 1, color: palette.border),
             Expanded(
               child: ListView(
                 padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 16),
@@ -220,49 +228,52 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                 ],
               ),
             ),
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                const AgriHillsFooterArt(height: 98),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 16),
-                  child: ElevatedButton(
-                    onPressed: _selected == null
-                        ? null
-                        : () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => ProfileSetupScreen(
-                                role: _selected!,
-                                category: widget.category,
-                                studentDetails: widget.studentDetails,
-                                mode: widget.mode,
-                              ),
-                            ),
-                          ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: palette.primary,
-                      foregroundColor: AppColors.textOnPrimary,
-                      minimumSize: const Size.fromHeight(54),
-                      shape: const StadiumBorder(),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            session.t('continue_label'),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 18),
+              decoration: BoxDecoration(
+                color: palette.background,
+                border: Border(top: BorderSide(color: palette.border)),
+              ),
+              child: ElevatedButton(
+                onPressed: _selected == null
+                    ? null
+                    : () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ProfileSetupScreen(
+                            role: _selected!,
+                            category: widget.category,
+                            studentDetails: widget.studentDetails,
+                            mode: widget.mode,
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        const Icon(Icons.arrow_forward_rounded, size: 20),
-                      ],
-                    ),
+                      ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: palette.primary,
+                  foregroundColor: AppColors.textOnPrimary,
+                  disabledBackgroundColor: palette.border,
+                  disabledForegroundColor: AppColors.textSecondary,
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-              ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        session.t('continue_label'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward_rounded, size: 19),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -302,21 +313,15 @@ class _RoleChoice extends StatelessWidget {
           key: ValueKey('role-choice-${meta.role.name}'),
           onTap: onTap,
           borderRadius: BorderRadius.circular(18),
-          child: Container(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
             padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: selected ? palette.primary : palette.border,
-                width: selected ? 2 : 1,
+                width: selected ? 1.8 : 1,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: palette.primaryDark.withValues(alpha: 0.06),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,

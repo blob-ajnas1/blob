@@ -18,6 +18,7 @@ import '../market/listing_detail_screen.dart';
 import '../jobs/job_detail_screen.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
+import '../widgets/mockup_art.dart';
 import '../widgets/place_map.dart';
 import 'role_switcher.dart';
 import '../../core/utils/crop_images.dart';
@@ -37,7 +38,9 @@ class HomeTopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          const BlobMark(size: 34),
+          user.role == UserRole.buyer
+              ? const AgriMarketBadge(size: 36)
+              : const BlobMark(size: 34),
           const SizedBox(width: 10),
           Expanded(
             child: user.role == UserRole.buyer
@@ -297,75 +300,60 @@ class _BuyerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
-    return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(18, 18, 18, 18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.centerStart,
-          end: AlignmentDirectional.centerEnd,
-          colors: [AppColors.primaryDark, AppColors.primary],
-        ),
-        borderRadius: BorderRadius.circular(22),
-      ),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
       child: Stack(
         children: [
-          PositionedDirectional(
-            end: 0,
-            bottom: 0,
-            child: ExcludeSemantics(
-              child: Icon(
-                Icons.agriculture_outlined,
-                size: 94,
-                color: AppColors.textOnPrimary.withValues(alpha: 0.08),
-              ),
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${session.t('greeting')}, $firstName',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textOnPrimary,
-                        fontSize: 22,
-                        height: 1.15,
-                        fontWeight: FontWeight.w900,
+          const Positioned.fill(child: BuyerHeroArt()),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 18, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${session.t('greeting')}, $firstName',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.primaryDark,
+                          fontSize: 22,
+                          height: 1.15,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 110),
-                    child: ActiveRoleButton(user: user, compactOnDark: true),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: StatTile(
-                      label: session.t('buyer_paid'),
-                      amountPaise: paidPaise,
+                    const SizedBox(width: 8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 118),
+                      child: ActiveRoleButton(user: user),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: StatTile(
-                      label: session.t('buyer_to_pay'),
-                      amountPaise: toPayPaise,
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: StatTile(
+                        label: session.t('buyer_paid'),
+                        amountPaise: paidPaise,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: StatTile(
+                        label: session.t('buyer_to_pay'),
+                        amountPaise: toPayPaise,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),

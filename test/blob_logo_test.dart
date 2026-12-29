@@ -16,6 +16,7 @@ import 'package:blob/ui/shell/app_shell.dart';
 import 'package:blob/ui/shell/track_router.dart';
 import 'package:blob/ui/widgets/blob_logo.dart';
 import 'package:blob/ui/widgets/brand.dart';
+import 'package:blob/ui/widgets/mockup_art.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -194,11 +195,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('marketplace shell shows the new mark and BLOB text', (tester) async {
+  testWidgets('marketplace shell shows the agri badge and BLOB text', (
+    tester,
+  ) async {
     final session = await _session(tester, student: false);
     await _pumpTrack(tester, session);
     expect(find.byType(AppShell), findsOneWidget);
-    expect(find.byType(BlobLogoMark), findsOneWidget);
+    expect(find.byType(AgriMarketBadge), findsOneWidget);
     expect(find.text('BLOB'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -211,7 +214,7 @@ void main() {
     expect(find.byType(AppShell), findsNothing);
     expect(find.byType(MarketScreen), findsNothing);
     expect(find.byType(BlobLogoMark), findsNothing);
-    expect(find.byIcon(Icons.school_outlined), findsOneWidget);
+    expect(find.byType(StudentCapBadge), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

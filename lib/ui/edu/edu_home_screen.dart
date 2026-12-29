@@ -10,6 +10,7 @@ import '../learning/games_task_screen.dart';
 import '../learning/quiz_task_screen.dart';
 import '../learning/video_task_screen.dart';
 import '../widgets/common.dart';
+import '../widgets/mockup_art.dart';
 
 /// "Today" — the student's daily home.
 ///
@@ -174,22 +175,7 @@ class _StudentHeader extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ExcludeSemantics(
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Icon(
-                    Icons.school_outlined,
-                    size: 25,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
+              const StudentCapBadge(size: 44),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -268,22 +254,16 @@ class _StudentHeader extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                PositionedDirectional(
-                  top: 0,
-                  end: 0,
-                  child: ExcludeSemantics(
-                    child: Icon(
-                      Icons.auto_stories_rounded,
-                      size: 72,
-                      color: AppColors.textOnPrimary.withValues(alpha: 0.18),
-                    ),
-                  ),
+                const PositionedDirectional(
+                  top: -6,
+                  end: -4,
+                  child: StudentHeroArt(size: 102),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 76),
+                      padding: const EdgeInsetsDirectional.only(end: 96),
                       child: Text(
                         session.t('edu_hero_title'),
                         maxLines: 3,

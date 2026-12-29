@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../data/models/learning.dart';
 import '../../state/session_controller.dart';
 import '../widgets/common.dart';
+import '../widgets/mockup_art.dart';
 import 'role_selection_screen.dart';
 import 'student_details_screen.dart';
 
@@ -77,43 +78,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             fontWeight: FontWeight.w900,
           ),
         ),
-        actions: [
-          ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: 14),
-              child: Container(
-                width: 78,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: palette.primarySoft,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Stack(
-                  children: [
-                    PositionedDirectional(
-                      start: 4,
-                      bottom: 1,
-                      child: Icon(
-                        Icons.landscape_rounded,
-                        size: 36,
-                        color: palette.primaryLight,
-                      ),
-                    ),
-                    PositionedDirectional(
-                      end: 5,
-                      bottom: 6,
-                      child: Icon(
-                        Icons.cottage_rounded,
-                        size: 25,
-                        color: palette.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        actions: const [AgriHillsHeaderArt(width: 146, height: 56)],
       ),
       body: SafeArea(
         top: false,
@@ -168,46 +133,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 ],
               ),
             ),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColors.agriCream, palette.primarySoft],
-                ),
-              ),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  PositionedDirectional(
-                    start: 4,
-                    top: -18,
-                    child: IgnorePointer(
-                      child: ExcludeSemantics(
-                        child: Icon(
-                          Icons.grass_rounded,
-                          size: 26,
-                          color: palette.primaryLight.withValues(alpha: 0.5),
-                        ),
-                      ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    end: 4,
-                    top: -18,
-                    child: IgnorePointer(
-                      child: ExcludeSemantics(
-                        child: Icon(
-                          Icons.agriculture_outlined,
-                          size: 26,
-                          color: palette.primaryLight.withValues(alpha: 0.5),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
+            Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                const AgriHillsFooterArt(height: 108),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 18),
+                  child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: _continue,
@@ -234,8 +166,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),

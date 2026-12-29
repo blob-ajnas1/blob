@@ -9,9 +9,9 @@ import '../../data/models/role_subtype.dart';
 import '../../state/learning_controller.dart';
 import '../../state/session_controller.dart';
 import '../shell/track_router.dart';
-import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/location_picker.dart';
+import '../widgets/mockup_art.dart';
 import 'student_details_screen.dart';
 
 class RoleMeta {
@@ -126,10 +126,10 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 0, 4),
               child: Row(
                 children: [
-                  const BlobMark(size: 42),
+                  const AgriMarketBadge(size: 42),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -154,6 +154,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                       ],
                     ),
                   ),
+                  const AgriHillsHeaderArt(width: 122, height: 50),
                 ],
               ),
             ),
@@ -219,51 +220,49 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                 ],
               ),
             ),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColors.agriCream, palette.primarySoft],
-                ),
-              ),
-              child: ElevatedButton(
-                onPressed: _selected == null
-                    ? null
-                    : () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => ProfileSetupScreen(
-                            role: _selected!,
-                            category: widget.category,
-                            studentDetails: widget.studentDetails,
-                            mode: widget.mode,
+            Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                const AgriHillsFooterArt(height: 98),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 16),
+                  child: ElevatedButton(
+                    onPressed: _selected == null
+                        ? null
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ProfileSetupScreen(
+                                role: _selected!,
+                                category: widget.category,
+                                studentDetails: widget.studentDetails,
+                                mode: widget.mode,
+                              ),
+                            ),
+                          ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: palette.primary,
+                      foregroundColor: AppColors.textOnPrimary,
+                      minimumSize: const Size.fromHeight(54),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            session.t('continue_label'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                      ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: palette.primary,
-                  foregroundColor: AppColors.textOnPrimary,
-                  minimumSize: const Size.fromHeight(54),
-                  shape: const StadiumBorder(),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        session.t('continue_label'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                        const SizedBox(width: 10),
+                        const Icon(Icons.arrow_forward_rounded, size: 20),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    const Icon(Icons.arrow_forward_rounded, size: 20),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ],
         ),

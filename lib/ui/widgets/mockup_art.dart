@@ -441,6 +441,8 @@ class BuyerHeroArt extends StatelessWidget {
 }
 
 class _BuyerHeroPainter extends CustomPainter {
+  const _BuyerHeroPainter();
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;

@@ -256,81 +256,71 @@ class _StudentHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: [AppColors.primary, AppColors.primaryDark],
-              ),
-              borderRadius: BorderRadius.circular(22),
-            ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
             child: Stack(
               children: [
-                const PositionedDirectional(
-                  top: -6,
-                  end: -4,
-                  child: StudentHeroArt(size: 102),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 96),
-                      child: Column(
+                const Positioned.fill(child: StudentHeroBgArt()),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 96),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              session.t('edu_hero_title'),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 17,
+                                height: 1.2,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.textOnPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              width: 68,
+                              height: 3.5,
+                              decoration: BoxDecoration(
+                                color: AppColors.accent,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            session.t('edu_hero_title'),
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 17,
-                              height: 1.2,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.textOnPrimary,
+                          Expanded(
+                            child: _CountBlock(
+                              icon: Icons.groups_rounded,
+                              value: activeToday,
+                              label: session.t('edu_active_learners'),
                             ),
                           ),
-                          const SizedBox(height: 4),
                           Container(
-                            width: 68,
-                            height: 3.5,
-                            decoration: BoxDecoration(
-                              color: AppColors.accent,
-                              borderRadius: BorderRadius.circular(2),
+                            width: 1,
+                            height: 40,
+                            color: AppColors.textOnPrimary.withValues(alpha: 0.2),
+                          ),
+                          Expanded(
+                            child: _CountBlock(
+                              icon: Icons.people_outline_rounded,
+                              value: totalLearners,
+                              label: session.t('edu_total_learners'),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: _CountBlock(
-                            icon: Icons.groups_rounded,
-                            value: activeToday,
-                            label: session.t('edu_active_learners'),
-                          ),
-                        ),
-                        Container(
-                          width: 1,
-                          height: 40,
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.2),
-                        ),
-                        Expanded(
-                          child: _CountBlock(
-                            icon: Icons.people_outline_rounded,
-                            value: totalLearners,
-                            label: session.t('edu_total_learners'),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

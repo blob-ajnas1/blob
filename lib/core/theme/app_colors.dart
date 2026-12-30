@@ -53,14 +53,14 @@ class AppColors {
   static const Color brandGreenOnDark = Color(0xFF43C463);
   static const Color brandBlueOnDark = Color(0xFF4DA3FF);
 
-  /// Warm architectural stone canvas used by onboarding and marketplace.
-  static const Color agriCream = Color(0xFFF8F7F4);
+  /// Warm raw-linen canvas used by onboarding and marketplace.
+  static const Color agriCream = Color(0xFFF4F1EA);
 
   static const Color surface = Color(0xFFFFFFFF);
   static const Color card = Color(0xFFFFFFFF);
 
-  static const Color textPrimary = Color(0xFF141815);
-  static const Color textSecondary = Color(0xFF5D655F);
+  static const Color textPrimary = Color(0xFF0D2418);
+  static const Color textSecondary = Color(0xFF5A635C);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // Re-pointed per track by applyPalette, so completion chrome in the shared
@@ -107,42 +107,42 @@ abstract class AppPalette {
   Color get success;
 }
 
-/// Agri marketplace — architectural forest green tuned for outdoor sunlight.
+/// Agri marketplace — Field Ledger × Swiss Editorial palette.
 class AgriPalette extends AppPalette {
   const AgriPalette();
 
   @override
-  Color get primary => const Color(0xFF12372A);
+  Color get primary => const Color(0xFF0D2418);
   @override
-  Color get primaryDark => const Color(0xFF0B241B);
+  Color get primaryDark => const Color(0xFF07150E);
   @override
   Color get primaryLight => const Color(0xFF1B8A3A);
   @override
-  Color get primarySoft => const Color(0xFFEEF4F0);
+  Color get primarySoft => const Color(0xFFEAE6DC);
   @override
-  Color get background => const Color(0xFFF8F7F4);
+  Color get background => const Color(0xFFF4F1EA);
   @override
-  Color get border => const Color(0xFFE6E4DD);
+  Color get border => const Color(0xFFDDD8CE);
   @override
   Color get success => const Color(0xFF1B8A3A);
 }
 
-/// Education track — deep ink navy and cobalt. Calm, focused, high-contrast.
+/// Education track — Drafting Studio palette (midnight ink + cobalt).
 class EduPalette extends AppPalette {
   const EduPalette();
 
   @override
-  Color get primary => const Color(0xFF0F294D);
+  Color get primary => const Color(0xFF0A192F);
   @override
-  Color get primaryDark => const Color(0xFF081A33);
+  Color get primaryDark => const Color(0xFF050D1A);
   @override
   Color get primaryLight => const Color(0xFF1F6FD0);
   @override
-  Color get primarySoft => const Color(0xFFEDF3FC);
+  Color get primarySoft => const Color(0xFFE7EDF5);
   @override
-  Color get background => const Color(0xFFF6F8FC);
+  Color get background => const Color(0xFFF3F6FA);
   @override
-  Color get border => const Color(0xFFE2E8F0);
+  Color get border => const Color(0xFFD8E1EC);
   // Crisp teal reads clearly as complete without borrowing agri green.
   @override
   Color get success => const Color(0xFF0F766E);

@@ -261,221 +261,267 @@ class _UnifiedHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: BuyerHeroSurface()),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final market = context.watch<MarketplaceController>();
+    final listingCount = market.listingsFor(ListingChannel.toBuyers).length;
+    final place = user.city?.trim().isNotEmpty == true
+        ? user.city!
+        : user.district;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // 60% Primary obsidian-forest ledger card
+              Expanded(
+                flex: 6,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Stack(
+                    children: [
+                      const Positioned.fill(child: BuyerHeroSurface()),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          18,
+                          18,
+                          14,
+                          18,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '${session.t('greeting')}, $firstName',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.textOnPrimary,
+                                fontSize: 20,
+                                height: 1.12,
+                                letterSpacing: -0.4,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 6,
+                                      height: 6,
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.brandGreenOnDark,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Flexible(
+                                      child: Text(
+                                        primaryLabel.toUpperCase(),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: AppColors.textOnPrimary
+                                              .withValues(alpha: 0.68),
+                                          fontSize: 10,
+                                          letterSpacing: 1.0,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: Text(
+                                    Money.format(primaryPaise),
+                                    maxLines: 1,
+                                    style: const TextStyle(
+                                      color: AppColors.textOnPrimary,
+                                      fontSize: 28,
+                                      letterSpacing: -0.8,
+                                      fontWeight: FontWeight.w800,
+                                      fontFeatures: [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              // 40% Stacked secondary stat + role pill
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${session.t('greeting')}, $firstName',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.textOnPrimary,
-                              fontSize: 24,
-                              height: 1.12,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w800,
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          14,
+                          14,
+                          12,
+                          14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.brandGold,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    secondaryLabel.toUpperCase(),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 9.5,
+                                      letterSpacing: 0.9,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          const SizedBox(height: 5),
-                          if (showRoleSwitcher)
-                            Text(
+                            const SizedBox(height: 5),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                Money.format(secondaryPaise),
+                                maxLines: 1,
+                                style: TextStyle(
+                                  color: AppColors.primary,
+                                  fontSize: 19,
+                                  letterSpacing: -0.4,
+                                  fontWeight: FontWeight.w800,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: showRoleSwitcher
+                            ? AppColors.brandGreen
+                            : AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(14),
+                        border: showRoleSwitcher
+                            ? null
+                            : Border.all(color: AppColors.border),
+                      ),
+                      alignment: Alignment.center,
+                      child: showRoleSwitcher
+                          ? ActiveRoleButton(user: user, compactOnDark: true)
+                          : Text(
                               tagline,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: AppColors.textOnPrimary.withValues(
-                                  alpha: 0.72,
-                                ),
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w500,
-                                letterSpacing: 0.1,
+                                color: AppColors.primary,
+                                fontSize: 10,
+                                letterSpacing: 0.8,
+                                fontWeight: FontWeight.w800,
                               ),
-                            )
-                          else
-                            _RolePill(user: user),
-                        ],
-                      ),
+                            ),
                     ),
-                    if (showRoleSwitcher) ...[
-                      const SizedBox(width: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 118),
-                        child: ActiveRoleButton(
-                          user: user,
-                          compactOnDark: true,
-                        ),
-                      ),
-                    ],
                   ],
                 ),
-                const SizedBox(height: 20),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.textOnPrimary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: AppColors.textOnPrimary.withValues(alpha: 0.12),
-                    ),
-                  ),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _HeroMoneyStat(
-                            label: primaryLabel,
-                            amountPaise: primaryPaise,
-                            amountColor: AppColors.textOnPrimary,
-                            dotColor: AppColors.brandGreenOnDark,
-                          ),
-                        ),
-                        Container(
-                          width: 1,
-                          margin: const EdgeInsets.symmetric(vertical: 2),
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.16),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _HeroMoneyStat(
-                            label: secondaryLabel,
-                            amountPaise: secondaryPaise,
-                            amountColor: const Color(0xFFFCD34D),
-                            dotColor: AppColors.brandGold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeroMoneyStat extends StatelessWidget {
-  const _HeroMoneyStat({
-    required this.label,
-    required this.amountPaise,
-    required this.amountColor,
-    required this.dotColor,
-  });
-
-  final String label;
-  final int amountPaise;
-  final Color amountColor;
-  final Color dotColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 7,
-              height: 7,
-              decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppColors.textOnPrimary.withValues(alpha: 0.72),
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
+        ),
+        const SizedBox(height: 10),
+        // Market Pulse ticker strip
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  color: AppColors.brandGreen,
+                  shape: BoxShape.circle,
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 5),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            Money.format(amountPaise),
-            maxLines: 1,
-            style: TextStyle(
-              color: amountColor,
-              fontSize: 21,
-              letterSpacing: -0.4,
-              fontWeight: FontWeight.w800,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  place.isEmpty
+                      ? '$listingCount active listing${listingCount == 1 ? '' : 's'}'
+                      : '$listingCount active listing${listingCount == 1 ? '' : 's'} · $place',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.1,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'LIVE',
+                style: TextStyle(
+                  color: AppColors.brandGreen,
+                  fontSize: 9.5,
+                  letterSpacing: 1.0,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
           ),
         ),
       ],
-    );
-  }
-}
-
-/// White pill under the greeting showing the role, with a tick once approved.
-class _RolePill extends StatelessWidget {
-  final AppUser user;
-  const _RolePill({required this.user});
-
-  @override
-  Widget build(BuildContext context) {
-    final approved = !user.isPending;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            approved ? Icons.check_circle : Icons.hourglass_top,
-            size: 13,
-            color: approved ? AppColors.primary : AppColors.pending,
-          ),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              // The role itself is in the top-bar switcher; repeating it here
-              // was noise. Verification is what this pill is for.
-              approved ? 'VERIFIED' : 'PENDING APPROVAL',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

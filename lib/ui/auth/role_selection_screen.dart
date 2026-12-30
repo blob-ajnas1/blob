@@ -214,16 +214,19 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  for (final meta in kRoleMeta) ...[
+                  for (var i = 0; i < kRoleMeta.length; i++) ...[
+                    if (i > 0) Divider(height: 1, color: palette.border),
                     _RoleChoice(
-                      meta: meta,
-                      label: session.t('role_name_${meta.role.name}'),
-                      summary: session.t('role_summary_${meta.role.name}'),
+                      index: i + 1,
+                      meta: kRoleMeta[i],
+                      label: session.t('role_name_${kRoleMeta[i].role.name}'),
+                      summary: session.t(
+                        'role_summary_${kRoleMeta[i].role.name}',
+                      ),
                       approvalLabel: session.t('approval_needed'),
-                      selected: _selected == meta.role,
-                      onTap: () => setState(() => _selected = meta.role),
+                      selected: _selected == kRoleMeta[i].role,
+                      onTap: () => setState(() => _selected = kRoleMeta[i].role),
                     ),
-                    const SizedBox(height: 10),
                   ],
                 ],
               ),
@@ -284,6 +287,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
 class _RoleChoice extends StatelessWidget {
   const _RoleChoice({
+    required this.index,
     required this.meta,
     required this.label,
     required this.summary,
@@ -292,6 +296,7 @@ class _RoleChoice extends StatelessWidget {
     required this.onTap,
   });
 
+  final int index;
   final RoleMeta meta;
   final String label;
   final String summary;
@@ -302,38 +307,55 @@ class _RoleChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const palette = AgriPalette();
+    final idx = index.toString().padLeft(2, '0');
     return Semantics(
       button: true,
       selected: selected,
       label: label,
       child: Material(
-        color: selected ? palette.primarySoft : AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        color: selected ? palette.primary : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
         child: InkWell(
           key: ValueKey('role-choice-${meta.role.name}'),
           onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: selected ? palette.primary : palette.border,
-                width: selected ? 1.8 : 1,
-              ),
-            ),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 14, 12, 14),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: palette.primarySoft,
-                    borderRadius: BorderRadius.circular(14),
+                SizedBox(
+                  width: 24,
+                  child: Text(
+                    idx,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.4,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      color: selected
+                          ? AppColors.brandGold
+                          : AppColors.textSecondary,
+                    ),
                   ),
-                  child: Icon(meta.icon, color: palette.primary, size: 26),
+                ),
+                const SizedBox(width: 6),
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? Colors.white.withValues(alpha: 0.12)
+                        : AppColors.surface,
+                    borderRadius: BorderRadius.circular(10),
+                    border: selected ? null : Border.all(color: palette.border),
+                  ),
+                  child: Icon(
+                    meta.icon,
+                    color: selected ? Colors.white : palette.primary,
+                    size: 20,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -342,32 +364,39 @@ class _RoleChoice extends StatelessWidget {
                     children: [
                       Wrap(
                         spacing: 6,
-                        runSpacing: 6,
+                        runSpacing: 4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
                             label,
                             style: TextStyle(
-                              fontSize: 16.5,
+                              fontSize: 15.5,
+                              letterSpacing: -0.2,
                               fontWeight: FontWeight.w800,
-                              color: palette.primaryDark,
+                              color: selected ? Colors.white : palette.primary,
                             ),
                           ),
                           if (meta.role.requiresApproval)
                             StatusPill(
                               label: approvalLabel,
-                              color: AppColors.warning,
-                              background: AppColors.pendingSoft,
+                              color: selected
+                                  ? AppColors.brandGold
+                                  : AppColors.warning,
+                              background: selected
+                                  ? AppColors.brandGold.withValues(alpha: 0.16)
+                                  : AppColors.pendingSoft,
                             ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         summary,
-                        style: const TextStyle(
-                          fontSize: 13,
+                        style: TextStyle(
+                          fontSize: 12.5,
                           height: 1.3,
-                          color: AppColors.textSecondary,
+                          color: selected
+                              ? Colors.white.withValues(alpha: 0.72)
+                              : AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -378,8 +407,8 @@ class _RoleChoice extends StatelessWidget {
                   selected
                       ? Icons.radio_button_checked
                       : Icons.radio_button_unchecked,
-                  color: selected ? palette.primary : palette.border,
-                  size: 24,
+                  color: selected ? AppColors.brandGold : palette.border,
+                  size: 21,
                 ),
               ],
             ),

@@ -17,7 +17,9 @@ class FloatingNavItem {
   final IconData activeIcon;
 }
 
-/// A compact floating bar that can render either a filled or underlined tab.
+/// High-contrast inverted Obsidian Command Dock shared across both tracks.
+/// Forest ink (#0D2418) + emerald pill on Marketplace; Midnight ink (#0A192F)
+/// + cobalt pill on Student.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,
@@ -37,17 +39,16 @@ class FloatingNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Container(
-        margin: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 12),
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+        margin: const EdgeInsetsDirectional.fromSTEB(14, 4, 14, 12),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: AppColors.border),
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryDark.withValues(alpha: 0.12),
-              blurRadius: 18,
-              offset: const Offset(0, 5),
+              color: AppColors.primaryDark.withValues(alpha: 0.28),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
@@ -63,12 +64,10 @@ class FloatingNavBar extends StatelessWidget {
 
   Widget _item(FloatingNavItem item, int index) {
     final selected = index == selectedIndex;
-    final filled = selected && !underlined;
-    final color = filled
+    final activeColor = AppColors.primaryLight;
+    final color = selected
         ? AppColors.textOnPrimary
-        : selected
-        ? AppColors.primary
-        : AppColors.textSecondary;
+        : AppColors.textOnPrimary.withValues(alpha: 0.62);
 
     return Semantics(
       button: true,
@@ -76,20 +75,25 @@ class FloatingNavBar extends StatelessWidget {
       label: item.label,
       child: InkWell(
         key: ValueKey('floating-nav-${item.id}'),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(22),
         onTap: () => onTap(index),
         child: ExcludeSemantics(
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 7),
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
             decoration: BoxDecoration(
-              color: filled ? AppColors.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(24),
+              color: selected && !underlined ? activeColor : Colors.transparent,
+              borderRadius: BorderRadius.circular(22),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(selected ? item.activeIcon : item.icon, size: 22, color: color),
+                Icon(
+                  selected ? item.activeIcon : item.icon,
+                  size: 21,
+                  color: color,
+                ),
                 const SizedBox(height: 3),
                 Text(
                   item.label,
@@ -99,16 +103,17 @@ class FloatingNavBar extends StatelessWidget {
                   style: TextStyle(
                     color: color,
                     fontSize: 10,
-                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    letterSpacing: 0.1,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
                   ),
                 ),
                 if (underlined) ...[
                   const SizedBox(height: 4),
                   Container(
-                    width: 20,
-                    height: 3,
+                    width: 18,
+                    height: 2.5,
                     decoration: BoxDecoration(
-                      color: selected ? AppColors.primary : Colors.transparent,
+                      color: selected ? activeColor : Colors.transparent,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),

@@ -135,4 +135,68 @@ class SupabaseService {
         .eq('id', 1)
         .maybeSingle();
   }
+
+  /// True once Supabase has been initialized with a valid URL & publishable key.
+  bool get isReady => isConfigured && _initialized;
+
+  /// Safe read of active marketplace listings from Supabase.
+  /// Returns an empty list offline or if `002_core_schema.sql` is not yet applied.
+  Future<List<Map<String, dynamic>>> fetchListings() async {
+    if (!isConfigured || _pingReader != null) return const [];
+    try {
+      await init();
+      if (!_initialized) return const [];
+      final rows = await Supabase.instance.client
+          .from('listings')
+          .select()
+          .eq('status', 'active')
+          .order('created_at', ascending: false)
+          .limit(50)
+          .timeout(_checkTimeout);
+      return List<Map<String, dynamic>>.from(rows);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Safe read of open jobs from Supabase.
+  /// Returns an empty list offline or if `002_core_schema.sql` is not yet applied.
+  Future<List<Map<String, dynamic>>> fetchJobs() async {
+    if (!isConfigured || _pingReader != null) return const [];
+    try {
+      await init();
+      if (!_initialized) return const [];
+      final rows = await Supabase.instance.client
+          .from('jobs')
+          .select()
+          .eq('status', 'open')
+          .order('created_at', ascending: false)
+          .limit(50)
+          .timeout(_checkTimeout);
+      return List<Map<String, dynamic>>.from(rows);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Safe aggregate learner counts via the public `get_learner_counts()` RPC.
+  /// Exposes no personal information. Returns null offline or before schema setup.
+  Future<({int activeToday, int totalLearners})?> fetchLearnerCounts() async {
+    if (!isConfigured || _pingReader != null) return null;
+    try {
+      await init();
+      if (!_initialized) return null;
+      final res = await Supabase.instance.client
+          .rpc('get_learner_counts')
+          .timeout(_checkTimeout);
+      if (res is Map) {
+        final active = (res['active_today'] as num?)?.toInt() ?? 0;
+        final total = (res['total_learners'] as num?)?.toInt() ?? 0;
+        return (activeToday: active, totalLearners: total);
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
 }

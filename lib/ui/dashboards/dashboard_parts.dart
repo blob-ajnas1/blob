@@ -211,89 +211,52 @@ class DashboardHeader extends StatelessWidget {
       ),
     };
 
-    if (user.role == UserRole.buyer) {
-      return _BuyerHeader(
-        user: user,
-        firstName: user.name.trim().isEmpty
-            ? session.t('greeting_friend')
-            : _firstName,
-        paidPaise: primaryPaise,
-        toPayPaise: secondaryPaise,
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(18, 18, 14, 18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [AppColors.primary, AppColors.primaryDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${session.t('greeting')},',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 21,
-                    height: 1.15,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                Text(
-                  _firstName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 21,
-                    height: 1.15,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                _RolePill(user: user),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          _StatRing(label: primaryLabel, amountPaise: primaryPaise),
-          const SizedBox(width: 8),
-          _StatRing(
-            label: secondaryLabel,
-            amountPaise: secondaryPaise,
-            amountColor: AppColors.pending,
-          ),
-        ],
-      ),
+    return _UnifiedHeroCard(
+      user: user,
+      firstName: user.name.trim().isEmpty
+          ? session.t('greeting_friend')
+          : _firstName,
+      primaryLabel: user.role == UserRole.buyer
+          ? session.t('buyer_paid')
+          : primaryLabel,
+      primaryPaise: primaryPaise,
+      secondaryLabel: user.role == UserRole.buyer
+          ? session.t('buyer_to_pay')
+          : secondaryLabel,
+      secondaryPaise: secondaryPaise,
+      showRoleSwitcher: user.role == UserRole.buyer,
+      tagline: user.role == UserRole.buyer
+          ? 'Grow · Trade · Prosper'
+          : user.isPending
+          ? 'PENDING APPROVAL'
+          : 'VERIFIED',
     );
   }
 }
 
-/// Buyer-only farm-themed header using the existing ledger and role switcher.
-class _BuyerHeader extends StatelessWidget {
-  const _BuyerHeader({
+/// Editorial dark-forest hero card shared across ALL marketplace roles so
+/// Landowner, Driver, Shopkeeper, Broker, Labourer, Exporter, Investor, Taxi,
+/// Rental, Property Owner, Admin, and Buyer all use the redesigned Home UI.
+class _UnifiedHeroCard extends StatelessWidget {
+  const _UnifiedHeroCard({
     required this.user,
     required this.firstName,
-    required this.paidPaise,
-    required this.toPayPaise,
+    required this.primaryLabel,
+    required this.primaryPaise,
+    required this.secondaryLabel,
+    required this.secondaryPaise,
+    required this.showRoleSwitcher,
+    required this.tagline,
   });
 
   final AppUser user;
   final String firstName;
-  final int paidPaise;
-  final int toPayPaise;
+  final String primaryLabel;
+  final int primaryPaise;
+  final String secondaryLabel;
+  final int secondaryPaise;
+  final bool showRoleSwitcher;
+  final String tagline;
 
   @override
   Widget build(BuildContext context) {
@@ -327,28 +290,36 @@ class _BuyerHeader extends StatelessWidget {
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Grow · Trade · Prosper',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: AppColors.textOnPrimary.withValues(
-                                alpha: 0.72,
+                          const SizedBox(height: 5),
+                          if (showRoleSwitcher)
+                            Text(
+                              tagline,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppColors.textOnPrimary.withValues(
+                                  alpha: 0.72,
+                                ),
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: 0.1,
                               ),
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.1,
-                            ),
-                          ),
+                            )
+                          else
+                            _RolePill(user: user),
                         ],
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 118),
-                      child: ActiveRoleButton(user: user, compactOnDark: true),
-                    ),
+                    if (showRoleSwitcher) ...[
+                      const SizedBox(width: 10),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 118),
+                        child: ActiveRoleButton(
+                          user: user,
+                          compactOnDark: true,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -369,8 +340,8 @@ class _BuyerHeader extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _HeroMoneyStat(
-                            label: session.t('buyer_paid'),
-                            amountPaise: paidPaise,
+                            label: primaryLabel,
+                            amountPaise: primaryPaise,
                             amountColor: AppColors.textOnPrimary,
                             dotColor: AppColors.brandGreenOnDark,
                           ),
@@ -383,8 +354,8 @@ class _BuyerHeader extends StatelessWidget {
                         const SizedBox(width: 14),
                         Expanded(
                           child: _HeroMoneyStat(
-                            label: session.t('buyer_to_pay'),
-                            amountPaise: toPayPaise,
+                            label: secondaryLabel,
+                            amountPaise: secondaryPaise,
                             amountColor: const Color(0xFFFCD34D),
                             dotColor: AppColors.brandGold,
                           ),
@@ -504,79 +475,6 @@ class _RolePill extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Circular white money chip used inside the green header.
-class _StatRing extends StatelessWidget {
-  final String label;
-  final int amountPaise;
-  final Color? amountColor;
-
-  const _StatRing({
-    required this.label,
-    required this.amountPaise,
-    this.amountColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: '$label ${Money.format(amountPaise)}',
-      child: Container(
-        width: 84,
-        height: 84,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 19,
-              height: 19,
-              decoration: BoxDecoration(
-                color: AppColors.primarySoft,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(
-                  '\u20B9',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 3),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: FittedBox(
-                child: Text(
-                  Money.compact(amountPaise),
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
-                    color: amountColor ?? AppColors.textPrimary,
-                  ),
-                ),
-              ),
-            ),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

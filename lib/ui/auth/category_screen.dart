@@ -10,7 +10,8 @@ import '../widgets/mockup_art.dart';
 import 'role_selection_screen.dart';
 import 'student_details_screen.dart';
 
-/// Step 2 — choose Student or Job Seeker.
+/// Step 2 — dual-world track selector previewing both Student (Cobalt) and
+/// Marketplace (Emerald) color languages side-by-side.
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
 
@@ -48,12 +49,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
-    const palette = AgriPalette();
+    const agri = AgriPalette();
 
     return Scaffold(
-      backgroundColor: palette.background,
+      backgroundColor: agri.background,
       appBar: AppBar(
-        backgroundColor: palette.background,
+        backgroundColor: agri.background,
         automaticallyImplyLeading: false,
         leadingWidth: 64,
         leading: Navigator.of(context).canPop()
@@ -63,8 +64,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   onPressed: () => Navigator.of(context).maybePop(),
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.surface,
-                    foregroundColor: palette.primary,
-                    side: BorderSide(color: palette.border),
+                    foregroundColor: agri.primary,
+                    side: BorderSide(color: agri.border),
                   ),
                   icon: const Icon(Icons.arrow_back_rounded, size: 20),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -75,9 +76,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
           session.t('about_you'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 17,
+          style: TextStyle(
+            color: agri.primary,
+            fontSize: 16.5,
             letterSpacing: -0.2,
             fontWeight: FontWeight.w700,
           ),
@@ -88,7 +89,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             child: OnboardingStepDots(
               currentStep: 2,
               totalSteps: 3,
-              color: palette.primary,
+              color: agri.primary,
             ),
           ),
         ],
@@ -99,21 +100,32 @@ class _CategoryScreenState extends State<CategoryScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 24),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 24),
                 children: [
-                  const Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: BlobMark(size: 40),
+                  const Row(
+                    children: [
+                      BlobMark(size: 36),
+                      SizedBox(width: 10),
+                      Text(
+                        'STEP 02',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.4,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 18),
                   Text(
                     session.t('about_question'),
                     style: TextStyle(
-                      fontSize: 28,
-                      height: 1.12,
-                      letterSpacing: -0.6,
+                      fontSize: 30,
+                      height: 1.08,
+                      letterSpacing: -0.8,
                       fontWeight: FontWeight.w800,
-                      color: palette.primaryDark,
+                      color: agri.primary,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -125,10 +137,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 26),
                   for (final category in UserCategory.values) ...[
-                    _CategoryCard(
+                    _TrackPreviewCard(
                       category: category,
+                      badgeLabel: category == UserCategory.student
+                          ? 'FOCUS STUDIO'
+                          : 'FIELD & TRADE',
                       label: session.t(
                         category == UserCategory.student
                             ? 'category_student'
@@ -156,13 +171,15 @@ class _CategoryScreenState extends State<CategoryScreen> {
               width: double.infinity,
               padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 18),
               decoration: BoxDecoration(
-                color: palette.background,
-                border: Border(top: BorderSide(color: palette.border)),
+                color: agri.background,
+                border: Border(top: BorderSide(color: agri.border)),
               ),
               child: ElevatedButton(
                 onPressed: _continue,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: palette.primary,
+                  backgroundColor: _selected == UserCategory.student
+                      ? const EduPalette().primary
+                      : agri.primary,
                   foregroundColor: AppColors.textOnPrimary,
                   minimumSize: const Size.fromHeight(52),
                   shape: RoundedRectangleBorder(
@@ -193,9 +210,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
   }
 }
 
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({
+class _TrackPreviewCard extends StatelessWidget {
+  const _TrackPreviewCard({
     required this.category,
+    required this.badgeLabel,
     required this.label,
     required this.subtitle,
     required this.description,
@@ -204,6 +222,7 @@ class _CategoryCard extends StatelessWidget {
   });
 
   final UserCategory category;
+  final String badgeLabel;
   final String label;
   final String subtitle;
   final String description;
@@ -212,85 +231,134 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const palette = AgriPalette();
+    final isStudent = category == UserCategory.student;
+    final accent = isStudent ? const Color(0xFF1F6FD0) : const Color(0xFF1B8A3A);
+    final ink = isStudent ? const Color(0xFF0A192F) : const Color(0xFF0D2418);
+    final wash = isStudent ? const Color(0xFFEDF3FC) : const Color(0xFFEAF2EC);
+
     return Semantics(
       button: true,
       selected: selected,
       label: label,
       child: Material(
-        color: selected ? palette.primarySoft : AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
+        color: selected ? ink : AppColors.surface,
+        borderRadius: BorderRadius.circular(18),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 18, 16, 18),
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 18, 18, 18),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
-                color: selected ? palette.primary : palette.border,
-                width: selected ? 1.8 : 1,
+                color: selected ? ink : const AgriPalette().border,
+                width: selected ? 1.5 : 1,
               ),
             ),
-            child: Row(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: selected ? palette.primary : palette.primarySoft,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    category.icon,
-                    size: 24,
-                    color: selected ? AppColors.textOnPrimary : palette.primary,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? accent
+                            : wash,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        badgeLabel,
                         style: TextStyle(
-                          fontSize: 16.5,
-                          letterSpacing: -0.2,
+                          fontSize: 9.5,
+                          letterSpacing: 1.0,
                           fontWeight: FontWeight.w800,
-                          color: palette.primaryDark,
+                          color: selected ? Colors.white : accent,
                         ),
                       ),
-                      const SizedBox(height: 3),
-                      Text(
-                        subtitle,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          height: 1.35,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      Divider(height: 22, color: palette.border),
-                      Text(
-                        description,
-                        style: const TextStyle(
-                          fontSize: 12.5,
-                          height: 1.4,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      selected
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      color: selected ? AppColors.brandGold : const AgriPalette().border,
+                      size: 22,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                Icon(
-                  selected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                  color: selected ? palette.primary : palette.border,
-                  size: 22,
+                const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? Colors.white.withValues(alpha: 0.12)
+                            : wash,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        category.icon,
+                        size: 22,
+                        color: selected ? Colors.white : ink,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: 19,
+                              letterSpacing: -0.3,
+                              fontWeight: FontWeight.w800,
+                              color: selected ? Colors.white : ink,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle,
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.3,
+                              color: selected
+                                  ? Colors.white.withValues(alpha: 0.78)
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Container(
+                  height: 1,
+                  color: selected
+                      ? Colors.white.withValues(alpha: 0.14)
+                      : const AgriPalette().border,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  description,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.4,
+                    color: selected
+                        ? Colors.white.withValues(alpha: 0.72)
+                        : AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),

@@ -228,10 +228,10 @@ void main() {
       expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
       await _show(
         tester,
-        find.text('Job Seeker'),
+        find.text('Marketplace'),
         _scrollableWithin(find.byType(CategoryScreen)),
       );
-      await tester.tap(find.text('Job Seeker'));
+      await tester.tap(find.text('Marketplace'));
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -439,10 +439,10 @@ void main() {
     await tester.pumpAndSettle();
     await _show(
       tester,
-      find.text('Job Seeker'),
+      find.text('Marketplace'),
       _scrollableWithin(find.byType(CategoryScreen)),
     );
-    await tester.tap(find.text('Job Seeker'));
+    await tester.tap(find.text('Marketplace'));
     await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
     await tester.pumpAndSettle();
     final screen = tester.widget<RoleSelectionScreen>(
@@ -542,7 +542,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(fixture.session.user!.can(Permission.manageFleet), isTrue);
     expect(fixture.session.user!.can(Permission.postJobs), isFalse);
-    final driverBar = tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
+    final driverBar = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
     expect(driverBar.items.map((item) => item.label).toList(), [
       'Home', 'Fleet', 'Market', 'Payments', 'Profile',
     ]);

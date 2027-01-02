@@ -225,7 +225,8 @@ void main() {
       tester,
     ) async {
       await pumpHome(tester);
-      expect(find.text('Active role'), findsOneWidget);
+      expect(find.byKey(const Key('active-role-button')), findsOneWidget);
+      expect(find.text('Landowner'), findsOneWidget);
       expect(find.byKey(const Key('dashboard-landowner')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('active-role-button')));

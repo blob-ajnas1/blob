@@ -18,7 +18,6 @@ import '../market/listing_detail_screen.dart';
 import '../jobs/job_detail_screen.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
-import '../widgets/mockup_art.dart';
 import '../widgets/place_map.dart';
 import 'role_switcher.dart';
 import '../../core/utils/crop_images.dart';
@@ -35,65 +34,75 @@ class HomeTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          const BlobMark(size: 32),
+          const BlobMark(size: 34),
           const SizedBox(width: 10),
           Expanded(
-            child: user.role == UserRole.buyer
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        session.t('brand_name'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.primaryDark,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      Text(
-                        session.t('brand_agri_market'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.primary,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )
-                : Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: ActiveRoleButton(user: user),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  session.t('brand_name'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.brandInk,
+                    fontSize: 17.5,
+                    letterSpacing: -0.2,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
                   ),
+                ),
+                Text(
+                  session.t('brand_agri_market'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(width: 8),
-          // The header location doubles as the shortcut to "where am I on the
-          // map", so the pin and the name are one tap target.
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 96),
-            child: PlaceLink(
-              name: user.city?.trim().isNotEmpty == true
-                  ? user.city!
-                  : user.district,
-              subtitle: user.city?.trim().isNotEmpty == true
-                  ? user.district
-                  : user.stateName,
-              icon: Icons.location_on_outlined,
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 92),
+              child: PlaceLink(
+                name: user.city?.trim().isNotEmpty == true
+                    ? user.city!
+                    : user.district,
+                subtitle: user.city?.trim().isNotEmpty == true
+                    ? user.district
+                    : user.stateName,
+                icon: Icons.location_on_outlined,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.brandInk,
+                ),
               ),
             ),
           ),
           const SizedBox(width: 6),
-          _NotificationBell(user: user),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.border),
+            ),
+            child: _NotificationBell(user: user),
+          ),
         ],
       ),
     );
@@ -261,114 +270,98 @@ class _UnifiedHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: BuyerHeroSurface()),
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${session.t('greeting')}, $firstName',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.textOnPrimary,
-                              fontSize: 24,
-                              height: 1.12,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          if (showRoleSwitcher)
-                            Text(
-                              tagline,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: AppColors.textOnPrimary.withValues(
-                                  alpha: 0.72,
-                                ),
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w500,
-                                letterSpacing: 0.1,
-                              ),
-                            )
-                          else
-                            _RolePill(user: user),
-                        ],
-                      ),
-                    ),
-                    if (showRoleSwitcher) ...[
-                      const SizedBox(width: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 118),
-                        child: ActiveRoleButton(
-                          user: user,
-                          compactOnDark: true,
-                        ),
-                      ),
-                    ],
-                  ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Clean sunlit daylight estate photo — zero text overlaid on top!
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: SizedBox(
+            height: 152,
+            width: double.infinity,
+            child: Image.asset(
+              'assets/images/daylight_coffee_estate.jpg',
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                color: AppColors.primarySoft,
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.landscape_outlined,
+                  size: 40,
+                  color: AppColors.textSecondary,
                 ),
-                const SizedBox(height: 20),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        // Confident greeting + dark forest role pill directly below on ivory
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                '${session.t('greeting')}, $firstName',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppColors.brandInk,
+                  fontSize: 24,
+                  height: 1.12,
+                  letterSpacing: -0.5,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.brandInk,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: ActiveRoleButton(user: user, compactOnDark: true),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        // Clean flat white financial card with 50/50 divider
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: _HeroMoneyStat(
+                    label: primaryLabel,
+                    amountPaise: primaryPaise,
+                    amountColor: AppColors.brandInk,
+                    dotColor: AppColors.brandGreen,
+                  ),
+                ),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.textOnPrimary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: AppColors.textOnPrimary.withValues(alpha: 0.12),
-                    ),
-                  ),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _HeroMoneyStat(
-                            label: primaryLabel,
-                            amountPaise: primaryPaise,
-                            amountColor: AppColors.textOnPrimary,
-                            dotColor: AppColors.brandGreenOnDark,
-                          ),
-                        ),
-                        Container(
-                          width: 1,
-                          margin: const EdgeInsets.symmetric(vertical: 2),
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.16),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _HeroMoneyStat(
-                            label: secondaryLabel,
-                            amountPaise: secondaryPaise,
-                            amountColor: const Color(0xFFFCD34D),
-                            dotColor: AppColors.brandGold,
-                          ),
-                        ),
-                      ],
-                    ),
+                  width: 1,
+                  margin: const EdgeInsets.symmetric(vertical: 2),
+                  color: AppColors.border,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _HeroMoneyStat(
+                    label: secondaryLabel,
+                    amountPaise: secondaryPaise,
+                    amountColor: AppColors.brandInk,
+                    dotColor: AppColors.brandGold,
                   ),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -406,9 +399,9 @@ class _HeroMoneyStat extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppColors.textOnPrimary.withValues(alpha: 0.72),
-                  fontSize: 11.5,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -432,50 +425,6 @@ class _HeroMoneyStat extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// White pill under the greeting showing the role, with a tick once approved.
-class _RolePill extends StatelessWidget {
-  final AppUser user;
-  const _RolePill({required this.user});
-
-  @override
-  Widget build(BuildContext context) {
-    final approved = !user.isPending;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            approved ? Icons.check_circle : Icons.hourglass_top,
-            size: 13,
-            color: approved ? AppColors.primary : AppColors.pending,
-          ),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              // The role itself is in the top-bar switcher; repeating it here
-              // was noise. Verification is what this pill is for.
-              approved ? 'VERIFIED' : 'PENDING APPROVAL',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 10,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -512,24 +461,14 @@ class QuickActionsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (compactRow) {
-      return Container(
-        padding: const EdgeInsets.all(7),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var i = 0; i < actions.length; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
-                Expanded(child: actions[i]),
-              ],
-            ],
-          ),
-        ),
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < actions.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(child: actions[i]),
+          ],
+        ],
       );
     }
     final fullWidth = MediaQuery.sizeOf(context).width;
@@ -718,7 +657,7 @@ class ListingCard extends StatelessWidget {
 
   Widget _photoCard(BuildContext context, SessionController session) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 14),
       child: Material(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
@@ -727,87 +666,77 @@ class ListingCard extends StatelessWidget {
           key: ValueKey('buyer-listing-${listing.id}'),
           onTap: () => _open(context),
           child: Container(
-            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.border),
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: CropThumb(
-                    imageAsset: listing.imageAsset,
-                    cropName: listing.cropName,
-                    width: 72,
-                    height: 72,
-                  ),
+                CropThumb(
+                  imageAsset: listing.imageAsset,
+                  cropName: listing.cropName,
+                  width: double.infinity,
+                  height: 148,
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
-                        listing.cropName,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 15,
-                            color: AppColors.textSecondary,
-                          ),
-                          const SizedBox(width: 3),
-                          Expanded(
-                            child: Text(
-                              '${listing.quantityQuintal.toStringAsFixed(0)} '
-                              '${session.t('quantity_quintal')} · ${listing.district}',
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              listing.cropName,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 16,
+                                letterSpacing: -0.2,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.brandInk,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${listing.quantityQuintal.toStringAsFixed(0)} '
+                              '${session.t('quantity_quintal')} · ${listing.district}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12.5,
                                 color: AppColors.textSecondary,
                               ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            Money.format(listing.pricePerQuintalPaise),
+                            style: const TextStyle(
+                              fontSize: 17,
+                              letterSpacing: -0.3,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.brandInk,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                          Text(
+                            session.t('per_quintal'),
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 5),
-                      Text(
-                        '${Money.format(listing.pricePerQuintalPaise)} '
-                        '${session.t('per_quintal')}',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primary,
-                        ),
-                      ),
                     ],
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.chevron_right,
-                    size: 20,
-                    color: AppColors.primary,
                   ),
                 ),
               ],

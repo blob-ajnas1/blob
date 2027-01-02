@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - ui-redesign-craft
+      - sunlit-modern-ui
     paths:
       - 'lib/**'
+      - 'assets/**'
       - 'tool/screenshots_test.dart'
       - '.github/workflows/screenshots.yml'
 
@@ -30,7 +31,7 @@ jobs:
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: ui-screenshots-redesign
+          name: ui-screenshots-sunlit
           path: tool/screenshots/*.png
           retention-days: 7
           if-no-files-found: error

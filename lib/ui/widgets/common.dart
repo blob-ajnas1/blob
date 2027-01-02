@@ -95,6 +95,8 @@ class ActionTile extends StatelessWidget {
   final VoidCallback onTap;
   final bool compact;
   final bool warm;
+  final Color? fillColor;
+  final Color? iconColor;
 
   const ActionTile({
     super.key,
@@ -103,40 +105,49 @@ class ActionTile extends StatelessWidget {
     required this.onTap,
     this.compact = false,
     this.warm = false,
+    this.fillColor,
+    this.iconColor,
   });
 
   @override
   Widget build(BuildContext context) {
     if (compact) {
-      final accent = warm ? AppColors.warning : AppColors.primary;
-      return Material(
-        color: warm ? AppColors.pendingSoft : AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(15),
+      final bg = fillColor ?? (warm ? AppColors.brandGold : AppColors.brandGreen);
+      final fg = iconColor ??
+          (warm && fillColor == null
+              ? AppColors.brandInk
+              : AppColors.textOnPrimary);
+      return Semantics(
+        button: true,
+        label: label,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(15),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 100),
-            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: AppColors.border),
-            ),
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Icon(icon, size: 27, color: accent),
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(icon, size: 24, color: fg),
+                ),
                 const SizedBox(height: 8),
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  maxLines: 3,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 11.5,
-                    height: 1.15,
-                    fontWeight: FontWeight.w700,
+                    height: 1.18,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),

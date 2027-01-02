@@ -179,7 +179,11 @@ Future<void> _capture(
 
   final ctx = tester.element(find.byKey(const Key('shot-root')));
   await tester.runAsync(() async {
-    for (final asset in ['assets/crops/coffee.jpg', 'assets/crops/paddy.jpg']) {
+    for (final asset in [
+      'assets/images/daylight_coffee_estate.jpg',
+      'assets/crops/coffee.jpg',
+      'assets/crops/paddy.jpg',
+    ]) {
       await precacheImage(AssetImage(asset), ctx);
     }
   });

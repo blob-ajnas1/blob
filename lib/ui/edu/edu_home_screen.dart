@@ -256,89 +256,53 @@ class _StudentHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: Stack(
-              children: [
-                const Positioned.fill(child: StudentHeroSurface()),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            session.t('edu_hero_title'),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 21,
-                              height: 1.15,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textOnPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            width: 44,
-                            height: 3,
-                            decoration: BoxDecoration(
-                              color: AppColors.brandGold,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.textOnPrimary.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: AppColors.textOnPrimary.withValues(
-                              alpha: 0.12,
-                            ),
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: _CountBlock(
-                                icon: Icons.groups_rounded,
-                                value: activeToday,
-                                label: session.t('edu_active_learners'),
-                              ),
-                            ),
-                            Container(
-                              width: 1,
-                              height: 34,
-                              color: AppColors.textOnPrimary.withValues(
-                                alpha: 0.16,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: _CountBlock(
-                                icon: Icons.people_outline_rounded,
-                                value: totalLearners,
-                                label: session.t('edu_total_learners'),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+          // Clean daylight headline directly on bright canvas
+          Text(
+            session.t('edu_hero_title'),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 27,
+              height: 1.12,
+              letterSpacing: -0.6,
+              fontWeight: FontWeight.w800,
+              color: AppColors.brandInk,
+            ),
+          ),
+          const SizedBox(height: 14),
+          // Crisp bright learner count strip (zero dark wall!)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: IntrinsicHeight(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _CountBlock(
+                      icon: Icons.groups_rounded,
+                      value: activeToday,
+                      label: session.t('edu_active_learners'),
+                    ),
                   ),
-                ),
-              ],
+                  Container(
+                    width: 1,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    color: AppColors.border,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _CountBlock(
+                      icon: Icons.people_outline_rounded,
+                      value: totalLearners,
+                      label: session.t('edu_total_learners'),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -360,50 +324,49 @@ class _CountBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: AppColors.textOnPrimary.withValues(alpha: 0.18),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 19, color: AppColors.textOnPrimary),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(10),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$value',
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.textOnPrimary,
-                    height: 1.05,
-                  ),
+          child: Icon(icon, size: 18, color: AppColors.primary),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$value',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.brandInk,
+                  height: 1.05,
+                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textOnPrimary.withValues(alpha: 0.8),
-                  ),
+              ),
+              const SizedBox(height: 1),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textSecondary,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -566,14 +529,14 @@ class _TaskCard extends StatelessWidget {
                 width: 46,
                 decoration: BoxDecoration(
                   color: complete
-                      ? AppColors.success.withValues(alpha: 0.12)
-                      : AppColors.primarySoft,
+                      ? AppColors.success
+                      : AppColors.primary,
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(
                   complete ? Icons.check_rounded : type.icon,
-                  color: complete ? AppColors.success : AppColors.primary,
-                  size: 23,
+                  color: Colors.white,
+                  size: 22,
                 ),
               ),
               const SizedBox(width: 13),

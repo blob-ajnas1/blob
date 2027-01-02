@@ -610,8 +610,8 @@ void main() {
         AppTrack.education.palette.primary,
         isNot(AppTrack.marketplace.palette.primary),
       );
-      expect(const EduPalette().primary, const Color(0xFF0F294D));
-      expect(const AgriPalette().primary, const Color(0xFF12372A));
+      expect(const EduPalette().primary, const Color(0xFF1F6FD0));
+      expect(const AgriPalette().primary, const Color(0xFF14301F));
     });
 
     test('applyPalette re-points the brand colours and is reversible', () {
